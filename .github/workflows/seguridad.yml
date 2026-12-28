@@ -1,0 +1,20 @@
+name: Escaneo de Secretos (DevSecOps)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gitleaks:
+    name: Buscar secretos filtrados
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el codigo del repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ejecutar escaner Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
